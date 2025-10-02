@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayOra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+            font-size: larger;
+        }
+
+
+        nav {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(26, 24, 24);
+
+        }
+
+        /* Logo styling */
+        .navbar-logo {
+            height: 40px;
+            width: 200px;
+
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .explore-btn:hover {
+            background: #ebb7f1;
+
+        }
+
+        .view-details:hover {
+            background: #ebb7f1;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            background: #ebb7f1;
+        }
+
+        .product-desc {
+            margin-bottom: 20px;
+            color: #666;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-action-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(26, 24, 24);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            flex: 1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            background: #ebb7f1;
+        }
+
+        /* Cart Icon Styles */
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #a8c6f8;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Cart Modal Styles */
+        .cart-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .cart-modal .modal-header {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(22, 21, 21);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #2575fc;
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #ddd;
+        }
+
+        .cart-item-remove {
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+        }
+
+        .empty-cart-message i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+
+        .home {
+            overflow: hidden;
+            background-image: url('images/poster.png');
+            position: absolute;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            text-align: center;
+            justify-content: center;
+            animation: change 10s infinite ease-in-out;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 150px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: auto;
+        }
+
+        @keyframes change {
+            0% {
+                background-image: url('images/poster1.png');
+            }
+
+            20% {
+                background-image: url('images/poster2.png');
+            }
+
+            40% {
+                background-image: url('images/poster3.png');
+            }
+
+            60% {
+                background-image: url('images/poster4.png');
+            }
+
+            100% {
+                background-image: url('images/poster1.png');
+            }
+        }
+
+
+
+        .home {
+            padding: 150px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .home h1 {
+                font-size: 2.2rem;
+            }
+
+            .home p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2575fc;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: transparent;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .filter-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(26, 24, 24);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: #ebb7f1;
+        }
+
+        /* Products Section */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: transparent;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0e45ac;
+            font-weight: 800;
+        }
+
+        .product-brand {
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .product-age {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .product-desc {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(26, 24, 24);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        /* Compare Section */
+        .comparison-table table {
+            width: 100%;
+            overflow: scroll;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-collapse: collapse;
+            border-spacing: 0;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .comparison-table th {
+            padding: 1rem 0.8rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: rgb(15, 14, 14);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+            border: none;
+            position: relative;
+            white-space: nowrap;
+        }
+
+
+        .comparison-table th:nth-child(1) {
+            width: 8%;
+        }
+
+        /* Brand */
+        .comparison-table th:nth-child(2) {
+            width: 12%;
+        }
+
+        /* Features */
+        .comparison-table th:nth-child(3) {
+            width: 10%;
+        }
+
+        /* Price */
+        .comparison-table th:nth-child(4) {
+            width: 8%;
+        }
+
+        /* Age */
+        .comparison-table th:nth-child(5) {
+            width: 15%;
+        }
+
+        /* Products */
+        .comparison-table th:nth-child(6) {
+            width: 12%;
+        }
+
+        /* Strengths */
+        .comparison-table th:nth-child(7) {
+            width: 8%;
+        }
+
+        /* Rating */
+        .comparison-table th:nth-child(8) {
+            width: 18%;
+        }
+
+        /* Best For */
+        .comparison-table th:nth-child(9) {
+            width: 9%;
+        }
+
+        /* Education */
+
+        .comparison-table th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        .comparison-table th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+
+        .comparison-table th {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+
+        }
+
+        .comparison-table td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            vertical-align: top;
+            line-height: 1.4;
+            color: #2c2c2c;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: transparent;
+        }
+
+        .comparison-table tr:nth-child(odd) {
+            background: transparent;
+        }
+
+        .comparison-table tr:hover {
+            background: linear-gradient(135deg, hwb(318 67% 13%), #95c0f7, #a6acdd);
+
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table tr:last-child td:first-child {
+            border-bottom-left-radius: 12px;
+        }
+
+        .comparison-table tr:last-child td:last-child {
+            border-bottom-right-radius: 12px;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Brand column styling */
+        .comparison-table td:first-child {
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(135deg, rgba(139, 146, 241, 0.1), rgba(149, 192, 247, 0.1));
+        }
+
+        /* Price column styling */
+        .comparison-table td:nth-child(3) {
+            font-weight: 600;
+            color: #059669;
+        }
+
+        /* Rating column styling */
+        .comparison-table td:nth-child(7) {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .comparison-table {
+                padding: 0.5rem;
+            }
+
+            .comparison-table table {
+                font-size: 0.75rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.6rem 0.4rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        .comparison-table::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .comparison-table::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+
+        .comparison-table::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, hwb(318 73% 9%), #b7d1f3, #a4abeb);
+            border-radius: 4px;
+        }
+
+        .comparison-table::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, hwb(318 73% 10%), #b7d1f3, #a4abeb);
+        }
+
+
+        /* Checkout Modal Styles */
+        .checkout-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .checkout-modal .modal-header {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+        }
+
+        .checkout-container h4 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .order-summary {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-total {
+            padding: 15px 0;
+            border-top: 2px solid #ddd;
+            margin-top: 10px;
+            text-align: right;
+            font-size: 1.2rem;
+        }
+
+        .payment-details {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .form-check {
+            margin-bottom: 10px;
+        }
+
+        .form-check-label {
+            margin-left: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .checkout-success {
+
+            text-align: center;
+            padding: 30px;
+        }
+
+        .checkout-success i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        /* Make all images responsive globally */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Home section adjustments for small screens */
+        @media(max-width: 768px) {
+            .home {
+                padding: 100px 20px;
+                /* slightly less padding */
+                height: auto;
+                /* allow height to adjust */
+                align-items: center;
+            }
+
+            .home h1 {
+                font-size: 2rem;
+            }
+
+            .home p {
+                font-size: 1rem;
+            }
+
+            /* Buttons */
+            .home a.btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Product grid: switch to single column on very small screens */
+        @media(max-width: 600px) {
+            .products {
+                grid-template-columns: 1fr !important;
+                /* Force single column */
+            }
+
+            /* Reduce image size if needed */
+            .product-img {
+                height: auto;
+            }
+
+            /* Adjust product title font size */
+            .product-title {
+                font-size: 1.2rem;
+            }
+
+            /* Filter options: stack vertically */
+            .filter-options {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            /* Filter buttons: smaller padding and font size */
+            .filter-btn {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Comparison table: enable horizontal scroll on small screens */
+        @media(max-width: 768px) {
+            .comparison-table {
+                overflow-x: auto;
+                padding: 10px;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Contact iframe map responsiveness */
+        @media(max-width: 768px) {
+            iframe {
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        /* Modal dialog responsiveness */
+        @media(max-width: 768px) {
+            .modal-dialog {
+                max-width: 95%;
+            }
+        }
+
+        /* Footer layout adjustments for small screens */
+        @media(max-width: 768px) {
+            footer .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-section {
+                min-width: 200px;
+                /* keep sections readable */
+            }
+        }
+
+        /* Make form controls full width on small screens */
+        @media(max-width: 576px) {
+            .form-control {
+                width: 100%;
+            }
+        }
+
+        /* Buttons and clickable elements: ensure tap targets are big enough */
+        @media(max-width: 480px) {
+            body {
+                font-size: medium;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .btn {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #1b0de0;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #2905f7;
+        }
+
+        footer {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+
+            color: rgb(26, 19, 19);
+            padding: 20px 0;
+        }
+
+
+        /* Chatbot Styles */
+        .chatbot-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            /* bottom: 100px;
+            right: 30px;
+            width: 350px; */
+            bottom: 90px;
+            right: 30px;
+            width: 350px;
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+
+            height: 500px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+        }
+
+        .chatbot-container.open {
+            transform: translateX(0);
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(29, 26, 26);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .chatbot-close-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap:15px;
+        }
+
+        .chatbot-message {
+            display: flex;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 10px 15px;
+            border-radius: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-message .message-content {
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+
+            border-top-left-radius: 5px;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border-top-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            /* background: white; */
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Quick reply buttons */
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply-btn {
+            background: #e9ecef;
+            border: none;
+            border-radius: 18px;
+            padding: 8px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-reply-btn:hover {
+            background: #dee2e6;
+        }
+
+        /* Product cards in chat */
+        .chat-product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #8792f1;
+        }
+
+        .chat-product-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #0e45ac;
+        }
+
+        .chat-product-price {
+            color: #2575fc;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .chat-product-age {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .order-product-btn {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        /* Product grid in chat */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+            padding: 5px;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            padding: 10px 15px;
+            background: #f1f1f1;
+            border-radius: 18px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #888;
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnimation {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+                bottom: 80px;
+                height: 70vh;
+            }
+
+            .chatbot-toggle-btn {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Chatbot Styles */
+        .chatbot-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 350px;
+            height: 500px;
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+        }
+
+        .chatbot-container.open {
+            transform: translateX(0);
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: rgb(15, 14, 14);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .chatbot-close-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chatbot-message {
+            display: flex;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 10px 15px;
+            border-radius: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-message .message-content {
+            background: #f1f1f1;
+            border-top-left-radius: 5px;
+        }
+
+        .user-message .message-content {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border-top-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: linear-gradient(135deg, hwb(318 85% 3%), #c3d2e7, #ced2fa);
+
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Quick reply buttons */
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quick-reply-btn {
+            background: #e9ecef;
+            border: none;
+            border-radius: 18px;
+            padding: 8px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-reply-btn:hover {
+            background: #dee2e6;
+        }
+
+        /* Product cards in chat */
+        .chat-product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #8792f1;
+        }
+
+        .chat-product-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #0e45ac;
+        }
+
+        .chat-product-price {
+            color: #2575fc;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .chat-product-age {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .order-product-btn {
+            background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        /* Product grid in chat */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+            padding: 5px;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            padding: 10px 15px;
+            background: #f1f1f1;
+            border-radius: 18px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #888;
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnimation {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: 90%;
+                right: 5%;
+                bottom: 80px;
+                height: 70vh;
+            }
+
+            .chatbot-toggle-btn {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        .chat-product-img {
+            width: 80px;
+            height: auto;
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-product-card.list-view {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #eee;
+            padding: 8px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-light">
+        <div class="container">
+
+
+
+            <a class="navbar-brand" href="#"><img src="images/logo (2).png" class="navbar-logo" alt="logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#brands">Brands</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#age-group">Age Group</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#compare">Compare</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <!-- Cart Icon -->
+                    <li class="nav-item cart-icon">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div class="modal fade cart-modal" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items">
+                        <!-- Cart items will be dynamically inserted here -->
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Your cart is empty</p>
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cart-total-price">Rs: 0</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary" id="checkout-btn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade checkout-modal" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">Checkout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="checkout-container">
+                        <div class="row">
+                            <!-- Customer Information -->
+                            <div class="col-md-6">
+                                <h4>Customer Information</h4>
+                                <form id="checkoutForm">
+                                    <div class="mb-3">
+                                        <label for="customerName" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="customerName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="customerPhone" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="customerPhone" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="customerAddress" class="form-label">Delivery Address *</label>
+                                        <textarea class="form-control" id="customerAddress" rows="3"
+                                            required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="customerCity" class="form-label">City *</label>
+                                        <input type="text" class="form-control" id="customerCity" required>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                            <!-- Order Summary & Payment -->
+                            <div class="col-md-6">
+                                <h4>Order Summary</h4>
+                                <div class="order-summary">
+                                    <div id="checkout-items">
+                                        <!-- Checkout items will be dynamically inserted here -->
+                                    </div>
+                                    <div class="checkout-total">
+                                        <strong>Total: <span id="checkout-total-price">Rs: 0</span></strong>
+                                    </div>
+                                </div>
+
+                                <h4 class="mt-4">Payment Method</h4>
+                                <div class="payment-methods">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="easypaisa"
+                                            value="easypaisa" checked>
+                                        <label class="form-check-label" for="easypaisa">
+                                            <i class="fas fa-mobile-alt"></i> EasyPaisa
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod"
+                                            id="creditCard" value="creditcard">
+                                        <label class="form-check-label" for="creditCard">
+                                            <i class="fas fa-credit-card"></i> Credit/Debit Card
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod"
+                                            id="cashOnDelivery" value="cod">
+                                        <label class="form-check-label" for="cashOnDelivery">
+                                            <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- EasyPaisa Payment Details -->
+                                <div id="easypaisa-details" class="payment-details mt-3">
+                                    <div class="mb-3">
+                                        <label for="easypaisaNumber" class="form-label">EasyPaisa Account Number
+                                            *</label>
+                                        <input type="text" class="form-control" id="easypaisaNumber"
+                                            placeholder="03XX-XXXXXXX">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="transactionId" class="form-label">Transaction ID (if
+                                            available)</label>
+                                        <input type="text" class="form-control" id="transactionId">
+                                    </div>
+                                </div>
+
+                                <!-- Credit Card Payment Details -->
+                                <div id="creditcard-details" class="payment-details mt-3" style="display: none;">
+                                    <div class="mb-3">
+                                        <label for="cardNumber" class="form-label">Card Number *</label>
+                                        <input type="text" class="form-control" id="cardNumber"
+                                            placeholder="XXXX-XXXX-XXXX-XXXX">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="expiryDate" class="form-label">Expiry Date *</label>
+                                            <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="cvv" class="form-label">CVV *</label>
+                                            <input type="text" class="form-control" id="cvv" placeholder="XXX">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="cardHolder" class="form-label">Card Holder Name *</label>
+                                        <input type="text" class="form-control" id="cardHolder">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="placeOrderBtn" class="btn btn-primary">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-labelledby="orderSuccessModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderSuccessModalLabel">Order Confirmation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="checkout-success">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Thank You for Your Order!</h3>
+                        <p>Your order has been placed successfully.</p>
+                        <p>Order ID: <span id="order-id">PO-12345</span></p>
+                        <p>We will process your order and deliver it soon.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- home -->
+    <section class="home" id="home">
+        <div class="container">
+
+            <h1><b>Welcome To PlayOra</b></h1>
+            <p>"Explore, play, and discover a world of fun with our vast collection of toys for kids of all ages"</p>
+            <a href="#products" class="btn explore-btn">Explore Toys</a>
+        </div>
+    </section>
+    <!-- products  section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2><b>~Featured Toys~</b></h2>
+            </div>
+            <!-- filter by brands and age group -->
+            <div class="filters" id="brands">
+                <h3>Toys By Brands:</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active" data-filter="all">All Toys</button>
+                    <button class="filter-btn" data-filter="mattel">MATTEL</button>
+                    <button class="filter-btn" data-filter="lego">LEGO</button>
+                    <button class="filter-btn" data-filter="hasbro">HASBRO</button>
+                    <button class="filter-btn" data-filter="hape">HAPE</button>
+                    <button class="filter-btn" data-filter="fisher-price">FISHER-PRICE</button>
+                </div>
+            </div>
+            <!-- Age Group Section -->
+            <section id="age-group">
+                <div class="container">
+                    <div class="filters ">
+                        <h3>Toys By Age Group:</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active" data-age="all">All Ages</button>
+                            <button class="filter-btn" data-age="age1">1-3 Years</button>
+                            <button class="filter-btn" data-age="age2">4-6 Years</button>
+                            <button class="filter-btn" data-age="age3">7+ Years</button>
+                        </div>
+                    </div>
+            </section>
+            <!-- Product Grid -->
+            <div class="products">
+                <!-- Product 1 -->
+                <div class="product-card" data-brand="mattel" data-age="age2">
+                    <img src="https://www.picclickimg.com/4-wAAeSwXWhogk6O/HOT-WHEELS-Skyscraper-Speed-Circuit-TRACK-SET.webp"
+                        alt="Hot Wheels Track Set" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Hot Wheels Track Set</h3>
+                        <p class="product-brand">MATTEL</p>
+                        <p>
+                        <h6 class="price-heading">Rs:7,599</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">Exciting race track with loops and jumps for endless fun.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Hot_Wheels_Track_Set_Brochure.docx">View
+                                Details</button>
+                            <button class="add-to-cart-btn" data-id="1" data-name="Hot Wheels Track Set"
+                                data-price="7599"
+                                data-image="https://www.picclickimg.com/4-wAAeSwXWhogk6O/HOT-WHEELS-Skyscraper-Speed-Circuit-TRACK-SET.webp">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-brand="lego" data-age="age3">
+                    <img src="https://www.toysrus.ca/dw/image/v2/BDFX_PRD/on/demandware.static/-/Sites-toys-master-catalog/default/dwacc7f97b/images/14D3D8AE_1.jpg?sw=767&sh=767&sm=fit"
+                        alt="LEGO Classic Set" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">LEGO Star Wars</h3>
+                        <p class="product-brand">LEGO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:5,599</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">Buildable sets that bring iconic Star Wars characters, ships, and
+                            scenes to life.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="LEGO Star Wars.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="2" data-name="Play-Doh Kitchen Creations"
+                                data-price="4450"
+                                data-image="https://www.toyzone.pk/cdn/shop/files/1_cb21f71d-8276-4f2d-b6c7-30068ba7ba82_1280x.jpg?v=1751364864">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-brand="fisher-price" data-age="age2">
+                    <img src="https://www.toyzone.pk/cdn/shop/files/1_cb21f71d-8276-4f2d-b6c7-30068ba7ba82_1280x.jpg?v=1751364864"
+                        alt="Play-Doh Kitchen" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Play-Doh Kitchen Creations</h3>
+                        <p class="product-brand">FISHER-PRICE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:4,450</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">Pretend kitchen set with 10 Play-Doh colors and accessories.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="play doh kitchen.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="3" data-name="Play-Doh Kitchen Creations"
+                                data-price="4450"
+                                data-image="https://www.toyzone.pk/cdn/shop/files/1_cb21f71d-8276-4f2d-b6c7-30068ba7ba82_1280x.jpg?v=1751364864">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-brand="fisher-price" data-age="age1">
+                    <img src="https://m.media-amazon.com/images/I/51ILDvoTRiL._SY780_.jpg"
+                        alt="Fisher-Price Toddler Toy" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Laugh & Learn Tablet</h3>
+                        <p class="product-brand">FISHER-PRICE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:2,500</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">Interactive toy with songs and phrases that teach counting and more.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Laugh and learn.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="4" data-name="Laugh & Learn Tablet"
+                                data-price="2500"
+                                data-image="https://m.media-amazon.com/images/I/51ILDvoTRiL._SY780_.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-brand="hape" data-age="age2">
+                    <img src="https://kidsmegamart.com.au/cdn/shop/products/shape-peg-puzzle-737749.jpg?v=1707060720&width=416"
+                        alt="wooden puzzel" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Wooden Puzzle</h3>
+                        <p class="product-brand">HAPE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:1,000</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">Teaches kids to match shapes by fitting blocks into the correct
+                            slots.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Wooden Puzzle.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="5" data-name="Wooden Puzzle" data-price="1000"
+                                data-image="https://kidsmegamart.com.au/cdn/shop/products/shape-peg-puzzle-737749.jpg?v=1707060720&width=416">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-brand="hasbro" data-age="age2">
+                    <img src="https://m.media-amazon.com/images/I/91nq6gnamnL.jpg" alt="Doctor set" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Doctor Play Kit</h3>
+                        <p class="product-brand">HASBRO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:4,000</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">Test toy patients' reflexes just like a real doctor.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Doctor Play Kit.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="6" data-name="Doctor Play Kit" data-price="4000"
+                                data-image="https://m.media-amazon.com/images/I/91nq6gnamnL.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-brand="hape" data-age="age2">
+                    <img src="https://brainplay.co.za/wp-content/uploads/2025/08/5956078bebbcce2fc878328bd17b82f5-600x600.jpg"
+                        alt="Craft kit" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Crafting kit</h3>
+                        <p class="product-brand">HAPE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:2,200</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">Add sparkle and style to handmade creations.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Crafting Kit.docx">View Details</button>
+                            <button type="button" class="btn btn-lg" disabled>Sold Out</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-brand="lego" data-age="age2">
+                    <img src="https://planetx.pk/wp-content/uploads/2023/02/PX-11154-1.jpg.webp" alt="Railway kiy"
+                        class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Toy Train Set</h3>
+                        <p class="product-brand">LEGO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:3,500</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">4-6 Years</span>
+                        <p class="product-desc">A fun wooden railway with tracks, engines, and cars for imaginative
+                            play.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Toy Train Set.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="8" data-name="Toy Train Set" data-price="3500"
+                                data-image="https://planetx.pk/wp-content/uploads/2023/02/PX-11154-1.jpg.webp">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="product-card" data-brand="hasbro" data-age="age1">
+                    <img src="https://toyartsy.in/storage/media/Qz9tmagpYIAabbYcfmEZyvhnQm7Iomuxry76mZH0.jpg"
+                        alt="Pull-Along Duck" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Pull-Along Duck</h3>
+                        <p class="product-brand">HASBRO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:1,800</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">A cute wooden duck toy that waddles along when pulled by a string.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Pull.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="9" data-name="Pull-Along Duck" data-price="1800"
+                                data-image="https://toyartsy.in/storage/media/Qz9tmagpYIAabbYcfmEZyvhnQm7Iomuxry76mZH0.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card" data-brand="hape" data-age="age1">
+                    <img src="https://petronella.co.nz/cdn/shop/files/Copy-of-Book-Template---2025-03-10T110035-089.jpg?v=1741558274"
+                        alt="stacking rings" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Stacking Ring</h3>
+                        <p class="product-brand">HAPE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:1,200</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">A colorful toy that helps kids stack rings by size to build
+                            coordination and balance.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Stacking Ring.docx">View Details</button>
+                            <button type="button" class="btn  btn-lg" disabled>Sold Out</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 11 -->
+                <div class="product-card" data-brand="fisher-price" data-age="age1">
+                    <img src="https://m.media-amazon.com/images/I/51XmZVG-XyL._AC_.jpg" alt="push toy walker"
+                        class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Push Toy Walker</h3>
+                        <p class="product-brand">FISHER-PRICE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:7,299</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">A sturdy toy that helps toddlers practice walking while having fun.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Push Toy Walker.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="11" data-name="Push Toy Walker" data-price="7200"
+                                data-image="https://m.media-amazon.com/images/I/51XmZVG-XyL._AC_.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 12 -->
+                <div class="product-card" data-brand="hape" data-age="age1">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlWgaharwAXq91GpGZWfdQYAJwi3WVfc1GXw&s"
+                        alt="slide" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Mini Slide</h3>
+                        <p class="product-brand">HAPE</p>
+                        <p>
+                        <h6 class="price-heading">Rs:6,000</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">A small, fun slide perfect for indoor or outdoor play for young
+                            kids.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Mini Slide.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="12" data-name="Mini Slide" data-price="6000"
+                                data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlWgaharwAXq91GpGZWfdQYAJwi3WVfc1GXw&s">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 13 -->
+                <div class="product-card" data-brand="lego" data-age="age1">
+                    <img src="https://api.lego.me/medias/-original-11043-alt1.jpg-convert-900x600?context=bWFzdGVyfGF6dXJlaW1hZ2VzfDc0NDQ1fGltYWdlL2pwZWd8YUdGbEwyZ3lNQzh4TWpVek9Ea3dPRFUwTURrMU9DOHZiM0pwWjJsdVlXd3ZNVEV3TkROZllXeDBNUzVxY0dkZlkyOXVkbVZ5ZEMwNU1EQjROakF3fGY2ZTIwMWI2OWZmYTZhNTAwNTYxNWE4NzUzODQ1OTczZGI3NTk0ZmMwMjhmODFhN2UwNDVlMWQwMzNmMTBjYzM"
+                        alt="building blocks" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Building Blocks</h3>
+                        <p class="product-brand">LEGO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:1,500</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">1-3 Years</span>
+                        <p class="product-desc">Colorful blocks that let kids build, stack, and create endless
+                            structures.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Building Blocks.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="13" data-name="building block" data-price="1500"
+                                data-image="https://api.lego.me/medias/-original-11043-alt1.jpg-convert-900x600?context=bWFzdGVyfGF6dXJlaW1hZ2VzfDc0NDQ1fGltYWdlL2pwZWd8YUdGbEwyZ3lNQzh4TWpVek9Ea3dPRFUwTURrMU9DOHZiM0pwWjJsdVlXd3ZNVEV3TkROZllXeDBNUzVxY0dkZlkyOXVkbVZ5ZEMwNU1EQjROakF3fGY2ZTIwMWI2OWZmYTZhNTAwNTYxNWE4NzUzODQ1OTczZGI3NTk0ZmMwMjhmODFhN2UwNDVlMWQwMzNmMTBjYzM">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 14 -->
+                <div class="product-card" data-brand="mattel" data-age="age3">
+                    <img src="https://m.media-amazon.com/images/I/71qWcqX1SNL.jpg" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Remote Control Car</h3>
+                        <p class="product-brand">MATTEL</p>
+                        <p>
+                        <h6 class="price-heading">Rs:4,999</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">A remote-controlled car for fast-paced racing and exciting play.</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Remote Control Car.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="14" data-name="Remote Control Car"
+                                data-price="4999" data-image="https://m.media-amazon.com/images/I/71qWcqX1SNL.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 15 -->
+                <div class="product-card" data-brand="lego" data-age="age3">
+                    <img src="https://www.importatoy.co.za/cdn/shop/products/5702017117461_L1_i3q5zm.jpg?v=1659040113&width=580"
+                        alt="robot kit" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Building Robot Kit</h3>
+                        <p class="product-brand">LEGO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:4,599</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">A fun kit that lets kids build and program their own working robots.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Building Robot Kit.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="15" data-name="Building Robot Kit"
+                                data-price="4599"
+                                data-image="https://www.importatoy.co.za/cdn/shop/products/5702017117461_L1_i3q5zm.jpg?v=1659040113&width=580">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 16 -->
+                <div class="product-card" data-brand="hasbro" data-age="age3">
+                    <img src="https://geniusbox.in/cdn/shop/products/SCIENCELAB.jpg?v=1605607258" alt="science lab kit"
+                        class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Science Lab Kit</h3>
+                        <p class="product-brand">HASBRO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:3,500</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">A hands-on set for kids to explore experiments and discover science.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Science Lab Kit.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="16" data-name="Science Lab Kit" data-price="3500"
+                                data-image="https://geniusbox.in/cdn/shop/products/SCIENCELAB.jpg?v=1605607258">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 17 -->
+                <div class="product-card" data-brand="mattel" data-age="age3">
+                    <img src="https://images.mattel.net/images/w_360,c_scale,f_auto/shop-emea-prod/files/wuvcivg2rhwcvyvn63mu_3ca57f0c-339d-4dd4-a6f3-2511b43ff7ef/hot-wheels-premium-143rd-assortment-hmd41-en-gb.jpg"
+                        alt="Car" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Racing Car</h3>
+                        <p class="product-brand">MATTEL</p>
+                        <p>
+                        <h6 class="price-heading">Rs:3,000</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">Experience high-speed thrills with the sleek and powerful Mattel
+                            Racing Car!</p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Racing Car.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="17" data-name="Racing Car" data-price="3000"
+                                data-image="https://images.mattel.net/images/w_360,c_scale,f_auto/shop-emea-prod/files/wuvcivg2rhwcvyvn63mu_3ca57f0c-339d-4dd4-a6f3-2511b43ff7ef/hot-wheels-premium-143rd-assortment-hmd41-en-gb.jpg">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 18 -->
+                <div class="product-card" data-brand="hasbro" data-age="age3">
+                    <img src="https://cdn.schoolspecialty.com/2e6cdadf-4396-4988-99ee-b0f100607b35/1004962_A_JPG%20Output.jpg?width=700&height=700&fit=bounds&canvas=700,700&bg-color=ffffff"
+                        alt="scrammble" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Scrabble</h3>
+                        <p class="product-brand">HASBRO</p>
+                        <p>
+                        <h6 class="price-heading">Rs:2,400</h6>
+                        </p>
+                        <div class="star-rating">
+                            <span class="filled">★★★★</span><span class="empty">☆</span>
+                        </div>
+                        <span class="product-age">7+ Years</span>
+                        <p class="product-desc">A word game where players create words on a board to score points.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn view-details" data-file="Scrabble.docx">View Details</button>
+                            <button class="add-to-cart-btn" data-id="18" data-name="Scramble" data-price="2400"
+                                data-image="https://cdn.schoolspecialty.com/2e6cdadf-4396-4988-99ee-b0f100607b35/1004962_A_JPG%20Output.jpg?width=700&height=700&fit=bounds&canvas=700,700&bg-color=ffffff">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- Compare Section -->
+    <section id="compare">
+        <div class="container">
+            <div class="header ">
+                <h1 style="            color: #2575fc; text-align: center;
+"><b>~Comparisona Table~</b></h1>
+                <p style="text-align: center;">Compare the top toy brands to find the perfect match for your child</p>
+            </div>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Brand</th>
+                            <th>Key Features</th>
+                            <th>
+                                Price Range(Rs)</th>
+                            <th> Age group</th>
+                            <th>Product Variety</th>
+                            <th>Notable Strengths</th>
+                            <th>Overall Rating</th>
+                            <th>Best For</th>
+                            <th>Educational Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                MATTEL</td>
+                            <td>Cars, tracks & racing</td>
+                            <td>3000 - 7599</td>
+                            <td>4–6 Years, 7+ Years</td>
+                            <td>Racing sets, RC cars</td>
+                            <td>Exciting racing experiences</td>
+                            <td>⭐⭐⭐⭐☆ (4/5)</td>
+                            <td>Kids who love cars, action, and collecting</td>
+                            <td>Motor skills & imaginative play</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                LEGO</td>
+                            <td>Building sets & robotics</td>
+                            <td>1500 - 5599</td>
+                            <td>4–6 Years, 7+ Years</td>
+                            <td>Star Wars, Train, Robot Kits</td>
+                            <td>Creativity & STEM learning</td>
+                            <td>⭐⭐⭐⭐☆ (4/5)</td>
+                            <td>Children interested in building, engineering, and detailed projects</td>
+                            <td>Creativity & STEM learning</td>
+                        </tr>
+                        <tr>
+                            <td> Fisher-Price</td>
+                            <td>Educational, interactive toys for toddlers focusing on motor skills & learning.</td>
+                            <td>2,500 – 7,299</td>
+                            <td>1–3 Years, 4–6 Years</td>
+                            <td>Laugh & Learn Tablet, Push Toy Walker, Play-Doh Kitchen Creations</td>
+                            <td>Learning-based toys for early childhood</td>
+                            <td>⭐⭐⭐⭐☆ (4.5/5)</td>
+                            <td>Best for early learning, sensory development, and toddler skill-building</td>
+                            <td>Early childhood development</td>
+                        </tr>
+                        <tr>
+                            <td> HAPE</td>
+                            <td>Wooden, eco-friendly, and creative toys promoting motor skills & coordination.</td>
+                            <td>1,000 – 6,000</td>
+                            <td>1–3 Years, 4–6 Years</td>
+                            <td>Wooden Puzzle, Stacking Ring, Crafting Kit, Mini Slide</td>
+                            <td>Eco-friendly, safe, durable wooden toys</td>
+                            <td>⭐⭐⭐⭐☆ 4/5</td>
+                            <td>Best for fine motor skills, creativity, and eco-friendly play.</td>
+                            <td>Fine motor skills & eco-play</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                HASBRO</td>
+                            <td>Board games, pretend play, and science kits for creativity & learning fun.</td>
+                            <td>1,800 – 4,000</td>
+                            <td>1–3 Years, 4–6 Years, 7+ Years</td>
+                            <td>Doctor Play Kit, Pull-Along Duck, Scrabble, Science Lab Kit</td>
+                            <td>Affordable, fun family games, and role-playing toys</td>
+                            <td>⭐⭐⭐⭐☆ (3.9/5)</td>
+                            <td>Creative kids who enjoy arts, crafts, and imaginative play</td>
+                            <td>Critical thinking & social skills</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- Contact -->
+        <section id="contact" class="py-5 ">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold" style="color: #2575fc;">
+                    ~ Contact Us ~
+                </h2>
+                <div class="row justify-content-center g-5">
+                    <!-- Contact Form -->
+                    <div class="col-md-6">
+                        <form id="contactForm" class="p-4 bg-transparent rounded shadow-sm">
+                            <div class="mb-4">
+                                <label for="name" class="form-label fw-semibold">Full Name:</label>
+                                <input type="text" class="form-control" id="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="form-label fw-semibold">Email address:</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com"
+                                    required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="Feedback" class="form-label fw-semibold">Feedback:</label>
+                                <textarea class="form-control" id="Feedback" rows="3"
+                                    placeholder="Write your Feedback here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 fw-bold" style="background: linear-gradient(135deg, hwb(318 50% 9%), #95c0f7, #8792f1);
+ border: none;">
+                                Send
+                            </button>
+                            <p id="formMsg" class="mt-3 text-success text-center"></p>
+                        </form>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="col-md-6">
+                        <div
+                            class="p-4 bg-transparent rounded shadow-sm h-300 d-flex flex-column justify-content-center ">
+                            <h3 class="mb-4 fw-bold" style="color: #2575fc;">Get in Touch</h3>
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d57890.56052801169!2d67.0367744!3d24.926617599999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1757573580877!5m2!1sen!2s"
+                                width="400" height="200" style="border:0; border-radius: 20px;" allowfullscreen=""
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><br>
+
+                            <p><i class="fas fa-map-marker-alt me-2" style="color:#2575fc;"></i>123 Toy Street, Fun
+                                City, FC
+                                12345</p>
+                            <p><i class="fas fa-phone me-2" style="color:#2575fc;"></i>(555) 123-TOYS</p>
+                            <p>
+                                <i class="fas fa-envelope me-2" style="color:#2575fc;"></i>
+                                <a href="mailto:info@wondertoys.com" class="text-decoration-none"
+                                    style="color: #030303;">
+                                    info@playOra.com
+                                </a>
+                            </p>
+                            <p><i class="fas fa-clock me-2" style="color:#2575fc;"></i>Monday-Saturday: 9AM-6PM</p>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+
+                    <p style="text-align: center;">
+                        PlayOra has been providing quality toys for children of all ages since 2005. We
+                        carefully select each product in our store to ensure safety, educational value, and most
+                        importantly, fun!
+                    </p>
+                    <p style="text-align: center;">Visit our store to experience the wonder firsthand!</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Chatbot Container -->
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">
+                <h5>PlayOra Assistant</h5>
+                <button class="chatbot-close-btn" id="chatbotCloseBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot-message">
+                    <div class="message-content">
+                        <p>Hi there! 👋 Welcome to <strong>PlayOra</strong>!</p>
+                        <p>I'm your assistant and I can help you with:</p>
+                        <ul>
+                            <li>Providing detailed product information</li>
+                            <li>Showing all available toys</li>
+                            <li>Telling you about our website and services</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message here...">
+                <button id="chatbotSendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chatbot Toggle Button -->
+        <button class="chatbot-toggle-btn" id="chatbotToggleBtn">
+            <i class="fas fa-comments"></i>
+        </button>
+        <!-- footer -->
+        <footer>
+            <div class="container footer-content">
+                <div class="footer-section">
+                    <h3>PlayOra</h3>
+                    <p>Bringing joy and creativity to children through the power of play.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" style="text-decoration: none; color: #030303;">Home</a></li>
+                        <li><a href="#products" style="text-decoration: none; color: #030303;">Products</a></li>
+                        <li><a href="#contact" style="text-decoration: none; color: #030303;">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons"> <a href="#https://www.facebook.com/" style="text-decoration: none;"> <i
+                                class="fa-brands fa-facebook"></i></a>
+                        <a href="#"> <i class="fab fa-twitter"></i></a>
+                        <a href="#https://www.instagram.com/"> <i class="fab fa-instagram"></i></a>
+                        <a href="#https://www.pinterest.com/"> <i class="fab fa-pinterest"></i> </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="container">
+                <p>&copy; 2025 PlayOra. All rights reserved.</p>
+            </div>
+        </footer>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Chatbot elements
+                const chatbotContainer = document.getElementById('chatbotContainer');
+                const chatbotToggleBtn = document.getElementById('chatbotToggleBtn');
+                const chatbotCloseBtn = document.getElementById('chatbotCloseBtn');
+                const chatbotMessages = document.getElementById('chatbotMessages');
+                const chatbotInput = document.getElementById('chatbotInput');
+                const chatbotSendBtn = document.getElementById('chatbotSendBtn');
+
+                // Chatbot state
+                let conversationState = 'idle';
+
+                // Product database
+                const products = [
+                    {
+                        id: 1,
+                        name: "Building Blocks",
+                        brand: "LEGO",
+                        price: 1500,
+                        age: "1-3 Years",
+                        image: "https://api.lego.me/medias/-original-11043-alt1.jpg-convert-900x600?context=bWFzdGVyfGF6dXJlaW1hZ2VzfDc0NDQ1fGltYWdlL2pwZWd8YUdGbEwyZ3lNQzh4TWpVek9Ea3dPRFUwTURrMU9DOHZiM0pwWjJsdVlXd3ZNVEV3TkROZllXeDBNUzVxY0dkZlkyOXVkbVZ5ZEMwNU1EQjROakF3fGY2ZTIwMWI2OWZmYTZhNTAwNTYxNWE4NzUzODQ1OTczZGI3NTk0ZmMwMjhmODFhN2UwNDVlMWQwMzNmMTBjYzM",
+                        desc: `
+              <h4>Overview</h4> Building Blocks offer endless creativity as kids stack, build, and create unique structures.
+              <h4>Features</h4> • Colorful and durable blocks • Easy to grip • Compatible with other sets
+              <h4>Educational Benefits</h4> • Develops creativity • Improves hand-eye coordination
+              <h4>Why Choose?</h4> A timeless toy for hours of imaginative play.
+            `
+                    },
+                    {
+                        id: 2,
+                        name: "Hot Wheels Track Set",
+                        brand: "MATTEL",
+                        price: 7599,
+                        age: "4-6 Years",
+                        image: "https://www.picclickimg.com/4-wAAeSwXWhogk6O/HOT-WHEELS-Skyscraper-Speed-Circuit-TRACK-SET.webp",
+                        desc: `
+              <h4>Overview</h4> Exciting race track with loops and jumps for endless fun.
+              <h4>Features</h4> • Durable plastic • Easy-to-assemble • Includes cars and accessories
+              <h4>Educational Benefits</h4> • Enhances problem-solving • Develops motor skills
+              <h4>Why Choose?</h4> A must-have for racing fans.
+            `
+                    },
+                    {
+                        id: 2,
+                        name: "Racing Car",
+                        brand: "MATTEL",
+                        price: 3000,
+                        age: "7+ Years",
+                        image: "https://images.mattel.net/images/w_360,c_scale,f_auto/shop-emea-prod/files/wuvcivg2rhwcvyvn63mu_3ca57f0c-339d-4dd4-a6f3-2511b43ff7ef/hot-wheels-premium-143rd-assortment-hmd41-en-gb.jpg",
+                        desc: `
+              <h4>Overview</h4> The Mattel Racing Car is a sleek and stylish car that delivers high-speed fun for kids who love thrilling races.
+              <h4>Features</h4>
+              •	Lightweight and durable design<br>
+•	Smooth wheels for fast racing<br>
+•	Compact and easy to carry<br>
+•	Modern sporty look<br>
+              <h4>Educational Benefits</h4>
+              •	Improves hand-eye coordination<br>
+•	Encourages competitive play<br>
+•	Builds reflexes and focus<br>
+              <h4>Why Choose?</h4> It’s designed for high-speed excitement, making it a great gift for young racing fans.
+            `
+                    },
+                    {
+                        id: 4,
+                        name: "Pull-Along Duck",
+                        brand: "HASBRO",
+                        price: "1,800",
+                        age: "1-3 Years",
+                        image: "https://toyartsy.in/storage/media/Qz9tmagpYIAabbYcfmEZyvhnQm7Iomuxry76mZH0.jpg",
+                        desc: `
+      <h4>Overview</h4> The Pull-Along Duck is a classic toy that waddles cutely as children pull it along with a string. It brings joy and encourages toddlers to walk and explore.<br>
+      <h4>Features</h4><br>
+      •	Sturdy wooden body with bright colors<br>
+•	Easy-to-grip pull string<br>
+•	Smooth-rolling wheels for safe play<br>
+•	Lightweight and durable design<br>
+      <h4>Educational Benefits</h4><br>
+      •	Encourages walking and physical activity<br>
+•	Improves balance and coordination<br>
+•	Builds motor skills and independence<br>
+
+      <h4>Why Choose?</h4> It’s a timeless walking companion that makes playtime active, fun, and educational for toddlers.
+    `
+                    },
+                    {
+                        id: 5,
+                        name: "LEGO Star Wars",
+                        brand: "LEGO",
+                        price: 5599,
+                        age: "7+ Years",
+                        image: "https://www.toysrus.ca/dw/image/v2/BDFX_PRD/on/demandware.static/-/Sites-toys-master-catalog/default/dwacc7f97b/images/14D3D8AE_1.jpg?sw=767&sh=767&sm=fit",
+                        desc: `
+      <h4>Overview</h4> Buildable sets that bring iconic Star Wars characters, ships, and scenes to life.<br>
+      <h4>Features</h4><br>
+      • Authentic Star Wars designs<br>
+      • Compatible with LEGO collections<br>
+      • Includes minifigures and accessories<br>
+      <h4>Educational Benefits</h4><br>
+      • Improves concentration and patience<br>
+      • Encourages role-play and storytelling<br>
+      • Develops fine motor skills<br>
+      <h4>Why Choose?</h4> A dream come true for Star Wars fans, mixing creativity with fandom excitement.
+    `
+                    },
+                    {
+                        id: 6,
+                        name: "Push Toy Walker",
+                        brand: "FISHER-PRICE",
+                        price: 7299,
+                        age: "1-3 Years",
+                        image: "https://m.media-amazon.com/images/I/51XmZVG-XyL._AC_.jpg",
+                        desc: `
+      <h4>Overview</h4> The Push Toy Walker helps toddlers learn to walk confidently while engaging with fun activities. It’s sturdy, safe, and designed for little learners.<br>
+      <h4>Features</h4><br>
+      •	Strong handle for easy grip<br>
+•	Fun buttons, spinners, and sounds<br>
+•	Durable design for safe use<br>
+•	Lightweight and toddler-friendly<br>
+      <h4>Educational Benefits</h4><br>
+      •	Encourages walking and gross motor development
+•	Builds confidence in early steps
+•	Enhances sensory skills with sounds and textures
+
+      <h4>Why Choose?</h4> It’s both a walking aid and a play companion, making it perfect for toddlers learning to take their first steps.
+    `
+                    },
+                    {
+                        id: 7,
+                        name: "Play-Doh Kitchen Creations",
+                        brand: "FISHER-PRICE",
+                        price: 4450,
+                        age: "4-6 Years",
+                        image: "https://www.toyzone.pk/cdn/shop/files/1_cb21f71d-8276-4f2d-b6c7-30068ba7ba82_1280x.jpg?v=1751364864",
+                        desc: `
+      <h4>Overview</h4> Pretend kitchen set with Play-Doh, molds, and accessories for endless cooking fun.<br>
+      <h4>Features</h4><br>
+      • Includes 10 colorful Play-Doh cans<br>
+      • Kitchen tools like molds, cutters, and rollers<br>
+      • Durable and non-toxic material<br>
+      <h4>Educational Benefits</h4><br>
+      • Sparks creativity through pretend play<br>
+      • Improves hand strength and motor skills<br>
+      • Encourages role-play and sharing<br>
+      <h4>Why Choose?</h4> It’s a fun, creative, and safe way for kids to “cook” while learning and playing together.
+    `
+                    },
+                    {
+                        id: 8,
+                        name: "Laugh & Learn Tablet",
+                        brand: "FISHER-PRICE",
+                        price: 2500,
+                        age: "1-3 Years",
+                        image: "https://m.media-amazon.com/images/I/51ILDvoTRiL._SY780_.jpg",
+                        desc: `
+      <h4>Overview</h4> An interactive learning tablet designed for toddlers, full of music and educational content.<br>
+      <h4>Features</h4><br>
+      • Light-up screen with engaging icons<br>
+      • Plays over 100 songs, sounds, and phrases<br>
+      • Lightweight and easy to carry<br>
+      <h4>Educational Benefits</h4><br>
+      • Teaches letters, numbers, and first words<br>
+      • Builds early language skills<br>
+      • Encourages interactive play<br>
+      <h4>Why Choose?</h4> A perfect first learning toy that introduces technology in a fun and safe way.
+    `
+                    },
+                    {
+                        id: 9,
+                        name: "Wooden Puzzle",
+                        brand: "HAPE",
+                        price: 1000,
+                        age: "4-6 Years",
+                        image: "https://kidsmegamart.com.au/cdn/shop/products/shape-peg-puzzle-737749.jpg?v=1707060720&width=416",
+                        desc: `
+      <h4>Overview</h4> A durable wooden puzzle that helps kids match shapes and learn patterns.<br>
+      <h4>Features</h4><br>
+      • Safe and eco-friendly wood<br>
+      • Colorful pieces designed for small hands<br>
+      • Smooth, child-safe edges<br>
+      <h4>Educational Benefits</h4><br>
+      • Improves problem-solving and memory<br>
+      • Develops spatial awareness<br>
+      • Strengthens concentration<br>
+      <h4>Why Choose?</h4> A classic educational toy that builds early learning skills in a fun and hands-on way.
+    `
+                    },
+                    {
+                        id: 10,
+                        name: "Doctor Play Kit",
+                        brand: "HASBRO",
+                        price: 4000,
+                        age: "4-6 Years",
+                        image: "https://m.media-amazon.com/images/I/91nq6gnamnL.jpg",
+                        desc: `
+      <h4>Overview</h4> A fun and realistic doctor kit for children to play and learn about healthcare.<br>
+      <h4>Features</h4><br>
+      • Includes stethoscope, thermometer, and reflex hammer<br>
+      • Durable, child-safe materials<br>
+      • Lightweight and easy to carry<br>
+      <h4>Educational Benefits</h4><br>
+      • Encourages role-play and empathy<br>
+      • Builds confidence and imagination<br>
+      • Helps reduce doctor visit fears<br>
+      <h4>Why Choose?</h4> A playful yet educational kit that makes kids feel like real doctors while learning.
+    `
+                    },
+                    {
+                        id: 11,
+                        name: "Crafting Kit",
+                        brand: "HAPE",
+                        price: 2200,
+                        age: "4-6 Years",
+                        image: "https://brainplay.co.za/wp-content/uploads/2025/08/5956078bebbcce2fc878328bd17b82f5-600x600.jpg",
+                        desc: `
+      <h4>Overview</h4> A creative crafting set that lets children decorate, design, and personalize their projects.<br>
+      <h4>Features</h4><br>
+      • Includes colorful craft materials<br>
+      • Safe, non-toxic items for kids<br>
+      • Comes with glitter, stickers, and more<br>
+      <h4>Educational Benefits</h4><br>
+      • Sparks imagination and creativity<br>
+      • Develops fine motor skills<br>
+      • Encourages self-expression<br>
+      <h4>Why Choose?</h4> A fun way for kids to explore their artistic side and make unique creations.
+    `
+                    },
+                    {
+                        id: 12,
+                        name: "Toy Train Set",
+                        brand: "LEGO",
+                        price: 3500,
+                        age: "4-6 Years",
+                        image: "https://planetx.pk/wp-content/uploads/2023/02/PX-11154-1.jpg.webp",
+                        desc: `
+      <h4>Overview</h4> A toy train set with tracks, engines, and cars for exciting railway adventures.<br>
+      <h4>Features</h4><br>
+      • Easy-to-assemble tracks<br>
+      • Includes train engine and carriages<br>
+      • Durable and child-safe design<br>
+      <h4>Educational Benefits</h4><br>
+      • Enhances storytelling and pretend play<br>
+      • Teaches cause and effect<br>
+      • Improves coordination and problem-solving<br>
+      <h4>Why Choose?</h4> A timeless toy that combines fun with learning and imagination.
+    `
+                    },
+                    {
+                        id: 13,
+                        name: "Remote Control Car",
+                        brand: "MATTEL",
+                        price: 5200,
+                        age: "6+ Years",
+                        image: "https://m.media-amazon.com/images/I/71qWcqX1SNL.jpg",
+                        desc: `
+      <h4>Overview</h4> A high-speed remote control car built for racing fun indoors and outdoors.<br>
+      <h4>Features</h4><br>
+      • Durable body and shock-absorbing wheels<br>
+      • Easy-to-use remote control<br>
+      • Long-lasting rechargeable battery<br>
+      <h4>Educational Benefits</h4><br>
+      • Improves hand-eye coordination<br>
+      • Encourages active play and outdoor fun<br>
+      • Teaches basic control and balance<br>
+      <h4>Why Choose?</h4> A thrilling toy for kids who love action, speed, and competition.
+    `
+                    },
+                    {
+                        id: 14,
+                        name: "Scramble",
+                        brand: "HASBRO",
+                        price: 2400,
+                        age: "7+ Years",
+                        image: "https://cdn.schoolspecialty.com/2e6cdadf-4396-4988-99ee-b0f100607b35/1004962_A_JPG%20Output.jpg?width=700&height=700&fit=bounds&canvas=700,700&bg-color=ffffff",
+                        desc: `
+      <h4>Overview</h4> Scrabble is the classic word-building board game that challenges players to create words and score points, making learning fun.<br>
+      <h4>Features</h4><br>
+      •	Game board with letter tiles<br>
+•	Easy-to-follow rules for all ages<br>
+•	Compact and portable design<br>
+•	Perfect for family game nights<br>
+      <h4>Educational Benefits</h4><br>
+     •	Improves vocabulary and spelling<,br>
+•	Builds critical thinking and strategy skills<br>
+•	Encourages social interaction and teamwork<br>
+
+      <h4>Why Choose?</h4> A dream toy for Barbie fans, combining style, play, and endless imagination.
+    `
+                    },
+                    {
+                        id: 15,
+                        name: "Mini Slide",
+                        brand: "HAPE",
+                        price: 6000,
+                        age: "1-3 Years",
+                        image: "https://m.media-amazon.com/images/I/51XmZVG-XyL._AC_.jpg",
+                        desc: `
+      <h4>Overview</h4> A foam dart blaster designed for safe and action-packed battles.<br>
+      <h4>Features</h4><br>
+     •	Smooth and safe slide surface<br>
+     •	Compact, lightweight design<br>
+     •	Easy to assemble and move<br>
+     •	Durable and child-safe materials<br>
+      <h4>Educational Benefits</h4><br>
+      • Encourages physical activity and balance<br>
+      • Builds strength and coordination<br>
+      • Boosts confidence in active play<br>
+      <h4>Why Choose?</h4> It’s a fun and safe way to keep toddlers active and entertained, right at home.
+    `
+                    },
+                    {
+                        id: 16,
+                        name: "Stacking Ring",
+                        brand: "HAPE",
+                        price: 1200,
+                        age: "1-3 years",
+                        image: "https://petronella.co.nz/cdn/shop/files/Copy-of-Book-Template---2025-03-10T110035-089.jpg?v=1741558274",
+                        desc: `
+      <h4>Overview</h4> A soft and cuddly teddy bear that brings comfort and companionship.<br>
+      <h4>Features</h4><br>
+      •	Bright, colorful wooden rings<br>
+•	Smooth and safe for little hands<br>
+•	Sturdy base for stability<br>
+•	Classic and durable design<br>
+
+      <h4>Educational Benefits</h4><br>
+     •	Develops problem-solving and logical skills<br>
+•	Improves hand-eye coordination<br>
+•	Teaches color and size recognition<br>
+
+      <h4>Why Choose?</h4> It’s a simple yet effective toy that supports early learning while being fun and safe for toddlers.
+    `
+                    },
+                    {
+                        id: 17,
+                        name: "Science Lab Kit",
+                        brand: "LEGO",
+                        price: 3500,
+                        age: "7+ Years",
+                        image: "https://geniusbox.in/cdn/shop/products/SCIENCELAB.jpg?v=1605607258",
+                        desc: `
+      <h4>Overview</h4> The Science Lab Kit lets kids explore exciting experiments and learn basic scientific concepts in a fun and safe way.<br>
+      <h4>Features</h4><br>
+      •	Comes with test tubes, beakers, and tools<br>
+•	Includes easy-to-follow instructions<br>
+•	Safe and child-friendly materials<br>
+•	Compact and reusable kit<br>
+      <h4>Educational Benefits</h4><br>
+      •	Develops curiosity and scientific thinking<br>
+•	Builds hands-on experiment skills<br>
+•	Encourages problem-solving and observation<br>
+      <h4>Why Choose?</h4> It makes science fun and interactive, turning learning into an exciting adventure
+    `
+                    },
+                    {
+                        id: 18,
+                        name: "Building Robot Kit",
+                        brand: " LEGO",
+                        price: 4599,
+                        age: "7+ Years",
+                        image: "https://www.importatoy.co.za/cdn/shop/products/5702017117461_L1_i3q5zm.jpg?v=1659040113&width=580",
+                        desc: `
+      <h4>Overview</h4> The Building Robot Kit introduces kids to robotics with fun, buildable parts and programming opportunities. It’s ideal for young inventors.<br>
+      <h4>Features</h4><br>
+      •	Buildable and programmable robot<br>
+•	Durable LEGO parts with smart sensors<br>
+•	Encourages hands-on STEM learning<br>
+•	Compatible with LEGO sets<br>
+      <h4>Educational Benefits</h4><br>
+      •	Teaches problem-solving and logic
+•	Builds STEM (Science, Tech, Engineering, Math) skills
+•	Enhances creativity and innovation
+      <h4>Why Choose?</h4> It’s the perfect mix of fun and education, inspiring future engineers and creators.
+    `
+                    },
+                ];
+
+
+                // Website info
+                const websiteInfo = {
+                    about: "PlayOra is your one-stop shop for fun, educational, and creative toys.",
+                    services: "We provide toys for all age groups, with home delivery and customer support.",
+                    mission: "Our mission is to make learning fun and playtime more exciting.",
+                    contact: "You can reach us at support@playora.com or call +92 300 1234567."
+                };
+
+                // Toggle chatbot visibility
+                chatbotToggleBtn.addEventListener('click', function () {
+                    chatbotContainer.classList.toggle('open');
+                });
+
+                chatbotCloseBtn.addEventListener('click', function () {
+                    chatbotContainer.classList.remove('open');
+                });
+
+                // Send message function
+                function sendMessage() {
+                    const message = chatbotInput.value.trim();
+                    if (message === '') return;
+
+                    addMessage(message, 'user');
+                    chatbotInput.value = '';
+                    processUserMessage(message);
+                }
+
+                chatbotSendBtn.addEventListener('click', sendMessage);
+                chatbotInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+
+                // Add message to chat
+                function addMessage(content, sender) {
+                    const msg = document.createElement('div');
+                    msg.className = `chat-message ${sender}`;
+                    msg.innerHTML = content;
+                    chatbotMessages.appendChild(msg);
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }
+
+                // Show typing dots
+                function showTypingIndicator() {
+                    const typingDiv = document.createElement('div');
+                    typingDiv.className = 'typing-indicator';
+                    typingDiv.innerHTML = `
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        `;
+                    typingDiv.id = 'typingIndicator';
+                    chatbotMessages.appendChild(typingDiv);
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }
+
+                function hideTypingIndicator() {
+                    const typingIndicator = document.getElementById('typingIndicator');
+                    if (typingIndicator) typingIndicator.remove();
+                }
+
+                // Quick replies
+                function addQuickReplies(replies) {
+                    const quickRepliesDiv = document.createElement('div');
+                    quickRepliesDiv.className = 'quick-replies';
+
+                    replies.forEach(reply => {
+                        const button = document.createElement('button');
+                        button.className = 'quick-reply-btn';
+                        button.textContent = reply;
+                        button.addEventListener('click', function () {
+                            addMessage(reply, 'user');
+                            processUserMessage(reply);
+                        });
+                        quickRepliesDiv.appendChild(button);
+                    });
+
+                    chatbotMessages.appendChild(quickRepliesDiv);
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }
+
+                // Display a single product (big card)
+                function displayProductInfo(product) {
+                    const cardHTML = `
+            <div class="chat-product-card">
+                <img src="${product.image}" alt="${product.name}" class="chat-product-img"/>
+                <div class="chat-product-title">${product.name}</div>
+                <div class="chat-product-brand">${product.brand}</div>
+                <div class="chat-product-price">Rs: ${product.price.toLocaleString()}</div>
+                <span class="chat-product-age">${product.age}</span>
+                <p>${product.desc}</p>
+            </div>
+        `;
+                    addMessage(cardHTML, 'bot');
+                }
+
+                // Display all products (list view)
+                function displayAllProducts() {
+                    let productsHTML = `<div class="products-list">`;
+                    products.forEach(product => {
+                        productsHTML += `
+                <div class="chat-product-card list-view">
+                    <img src="${product.image}" alt="${product.name}" class="chat-product-img"/>
+                    <div>
+                        <div class="chat-product-title">${product.name}</div>
+                        <div class="chat-product-brand">${product.brand}</div>
+                        <div class="chat-product-price">Rs: ${product.price.toLocaleString()}</div>
+                        <span class="chat-product-age">${product.age}</span>
+                    </div>
+                </div>
+            `;
+                    });
+                    productsHTML += `</div>`;
+                    addMessage(productsHTML, 'bot');
+                }
+
+                // Display website information
+                function displayWebsiteInfo(topic) {
+                    let infoHTML = '';
+                    switch (topic) {
+                        case 'about':
+                            infoHTML = `<div class="website-info-card"><h4>About PlayOra</h4><p>${websiteInfo.about}</p></div>`;
+                            break;
+                        case 'services':
+                            infoHTML = `<div class="website-info-card"><h4>Our Services</h4><p>${websiteInfo.services}</p></div>`;
+                            break;
+                        case 'mission':
+                            infoHTML = `<div class="website-info-card"><h4>Our Mission</h4><p>${websiteInfo.mission}</p></div>`;
+                            break;
+                        case 'contact':
+                            infoHTML = `<div class="website-info-card"><h4>Contact Us</h4><p>${websiteInfo.contact}</p></div>`;
+                            break;
+                        default:
+                            infoHTML = `<div class="website-info-card"><h4>About PlayOra</h4><p>${websiteInfo.about}</p></div>`;
+                    }
+                    addMessage(infoHTML, 'bot');
+                }
+
+                // Process user messages
+                function processUserMessage(message) {
+                    showTypingIndicator();
+
+                    setTimeout(() => {
+                        hideTypingIndicator();
+                        let response = '';
+                        let quickReplies = [];
+
+                        if (message.toLowerCase().includes('view all')) {
+                            // Directly show all products
+                            response = "Here are all our available products:";
+                            addMessage(response, 'bot');
+                            displayAllProducts();
+                            conversationState = 'idle';
+                            return; // 🔥 stop here so it doesn’t continue
+                        }
+
+                        if (message.toLowerCase().includes('product') || message.toLowerCase().includes('item')) {
+                            response = "Which product would you like information about?";
+                            quickReplies = ['Hot Wheels Track Set', 'LEGO Star Wars', 'Play-Doh Kitchen Creations', 'View all products'];
+                            conversationState = 'product_info';
+                        } else if (message.toLowerCase().includes('about')) {
+                            displayWebsiteInfo('about');
+                        } else if (message.toLowerCase().includes('services')) {
+                            displayWebsiteInfo('services');
+                        } else if (message.toLowerCase().includes('mission')) {
+                            displayWebsiteInfo('mission');
+                        } else if (message.toLowerCase().includes('contact')) {
+                            displayWebsiteInfo('contact');
+                        } else {
+                            const product = products.find(p =>
+                                p.name.toLowerCase().includes(message.toLowerCase())
+                            );
+                            if (product) {
+                                displayProductInfo(product);
+                            } else {
+                                response = "I can share product info or tell you about PlayOra. What would you like?";
+                                quickReplies = ['Products', 'About', 'Services', 'Contact'];
+                            }
+                        }
+
+                        if (response) addMessage(response, 'bot');
+                        if (quickReplies.length > 0) addQuickReplies(quickReplies);
+
+                    }, 800);
+                }
+            });
+            // ----------------- CART FUNCTIONALITY -----------------
+            let cart = [];
+            const cartCount = document.querySelector('.cart-count');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+
+            // Load cart from localStorage if available
+            if (localStorage.getItem('playoraCart')) {
+                cart = JSON.parse(localStorage.getItem('playoraCart'));
+                updateCartCount();
+            }
+
+            // Add to cart
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    const price = parseInt(this.getAttribute('data-price'));
+                    const image = this.getAttribute('data-image');
+
+                    const existingItem = cart.find(item => item.id === id);
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({ id, name, price, image, quantity: 1 });
+                    }
+
+                    localStorage.setItem('playoraCart', JSON.stringify(cart));
+                    updateCartCount();
+
+                    // Confirmation effect
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    this.style.background = 'linear-gradient(135deg, #4CAF50, #2E7D32)';
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = '';
+                    }, 1500);
+                });
+            });
+
+            // Update cart count badge
+            function updateCartCount() {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.textContent = totalItems;
+            }
+
+            // Update cart modal when shown
+            const cartModalEl = document.getElementById('cartModal');
+            if (cartModalEl) {
+                cartModalEl.addEventListener('show.bs.modal', function () {
+                    updateCartModal();
+                });
+            }
+
+            // Render cart modal
+            function updateCartModal() {
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+            <div class="empty-cart-message">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+            </div>`;
+                    cartTotalPrice.textContent = 'Rs: 0';
+                    return;
+                }
+
+                let cartHTML = '';
+                let total = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    cartHTML += `
+        <div class="cart-item" data-id="${item.id}">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-details">
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-price">Rs: ${item.price.toLocaleString()}</div>
+            </div>
+            <div class="cart-item-quantity">
+                <button class="quantity-btn decrease-quantity">-</button>
+                <span>${item.quantity}</span>
+                <button class="quantity-btn increase-quantity">+</button>
+            </div>
+            <div class="cart-item-remove">
+                <i class="fas fa-trash"></i>
+            </div>
+        </div>`;
+                });
+
+                cartItemsContainer.innerHTML = cartHTML;
+                cartTotalPrice.textContent = `Rs: ${total.toLocaleString()}`;
+
+                // Quantity + remove listeners
+                document.querySelectorAll('.increase-quantity').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const itemEl = btn.closest('.cart-item');
+                        const id = itemEl.getAttribute('data-id');
+                        const item = cart.find(p => p.id === id);
+                        item.quantity++;
+                        localStorage.setItem('playoraCart', JSON.stringify(cart));
+                        updateCartModal(); updateCartCount();
+                    });
+                });
+
+                document.querySelectorAll('.decrease-quantity').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const itemEl = btn.closest('.cart-item');
+                        const id = itemEl.getAttribute('data-id');
+                        const item = cart.find(p => p.id === id);
+                        if (item.quantity > 1) {
+                            item.quantity--;
+                        } else {
+                            cart = cart.filter(p => p.id !== id);
+                        }
+                        localStorage.setItem('playoraCart', JSON.stringify(cart));
+                        updateCartModal(); updateCartCount();
+                    });
+                });
+
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const itemEl = btn.closest('.cart-item');
+                        const id = itemEl.getAttribute('data-id');
+                        cart = cart.filter(p => p.id !== id);
+                        localStorage.setItem('playoraCart', JSON.stringify(cart));
+                        updateCartModal(); updateCartCount();
+                    });
+                });
+            }
+
+            // ----------------- CHECKOUT FUNCTIONALITY -----------------
+            document.getElementById('checkout-btn').addEventListener('click', function () {
+                if (cart.length > 0) {
+                    const cartModal = bootstrap.Modal.getInstance(cartModalEl);
+                    cartModal.hide();
+
+                    setTimeout(() => {
+                        const checkoutModalEl = document.getElementById('checkoutModal');
+                        const checkoutModal = bootstrap.Modal.getOrCreateInstance(checkoutModalEl);
+                        checkoutModal.show();
+                        updateCheckoutModal();
+                    }, 400);
+                } else {
+                    alert('Your cart is empty. Please add some items before checkout.');
+                }
+            });
+
+            // Fill checkout modal
+            function updateCheckoutModal() {
+                const checkoutItemsContainer = document.getElementById('checkout-items');
+                const checkoutTotalPrice = document.getElementById('checkout-total-price');
+
+                let checkoutHTML = '';
+                let total = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    checkoutHTML += `
+        <div class="checkout-item">
+            <div>${item.name} x${item.quantity}</div>
+            <div>Rs: ${itemTotal.toLocaleString()}</div>
+        </div>`;
+                });
+
+                checkoutItemsContainer.innerHTML = checkoutHTML;
+                checkoutTotalPrice.textContent = `Rs: ${total.toLocaleString()}`;
+            }
+
+            // Payment method toggle
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.addEventListener('change', function () {
+                    document.querySelectorAll('.payment-details').forEach(d => d.style.display = 'none');
+                    if (this.value === 'easypaisa') {
+                        document.getElementById('easypaisa-details').style.display = 'block';
+                    } else if (this.value === 'creditcard') {
+                        document.getElementById('creditcard-details').style.display = 'block';
+                    }
+                });
+            });
+
+            // Place order
+            document.getElementById('placeOrderBtn').addEventListener('click', function () {
+                const name = document.getElementById('customerName').value;
+                const phone = document.getElementById('customerPhone').value;
+                const address = document.getElementById('customerAddress').value;
+                const city = document.getElementById('customerCity').value;
+                const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+                if (!name || !phone || !address || !city) {
+                    alert('Please fill in all required fields marked with *');
+                    return;
+                }
+
+                if (paymentMethod === 'easypaisa' && !document.getElementById('easypaisaNumber').value) {
+                    alert('Please enter your EasyPaisa account number');
+                    return;
+                }
+                if (paymentMethod === 'creditcard') {
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardHolder = document.getElementById('cardHolder').value;
+                    if (!cardNumber || !expiryDate || !cvv || !cardHolder) {
+                        alert('Please fill in all credit card details');
+                        return;
+                    }
+                }
+
+                const orderId = 'PO-' + Math.floor(10000 + Math.random() * 90000);
+                document.getElementById('order-id').textContent = orderId;
+
+                const checkoutModalEl = document.getElementById('checkoutModal');
+                const checkoutModal = bootstrap.Modal.getInstance(checkoutModalEl);
+                checkoutModal.hide();
+
+                const successModalEl = document.getElementById('orderSuccessModal');
+                const successModal = bootstrap.Modal.getOrCreateInstance(successModalEl);
+                successModal.show();
+
+                cart = [];
+                localStorage.removeItem('playoraCart');
+                updateCartCount();
+
+                document.getElementById('checkoutForm').reset();
+            });
+            // filter functionality
+            // brand filter
+            document.addEventListener("DOMContentLoaded", function () {
+                const productCards = document.querySelectorAll(".product-card");
+                let activeBrand = "all";
+
+                function applyBrandFilter() {
+                    productCards.forEach(card => {
+                        const brand = card.getAttribute("data-brand").toLowerCase();
+                        const brandMatch = (activeBrand === "all" || brand === activeBrand);
+
+                        if (brandMatch) {
+                            card.style.display = "block";
+                        } else {
+                            card.style.display = "none";
+                        }
+                    });
+                }
+
+                document.querySelectorAll("#brands .filter-btn").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        activeBrand = this.getAttribute("data-filter").toLowerCase();
+
+                        document.querySelectorAll("#brands .filter-btn").forEach(b => b.classList.remove("active"));
+                        this.classList.add("active");
+
+                        applyBrandFilter();
+                    });
+                });
+
+                // Load hone par sab show
+                applyBrandFilter();
+            });
+            // age group
+            document.addEventListener("DOMContentLoaded", function () {
+                const productCards = document.querySelectorAll(".product-card");
+                let activeAge = "all";
+
+                function applyAgeFilter() {
+                    productCards.forEach(card => {
+                        const age = card.getAttribute("data-age");
+                        const ageMatch = (activeAge === "all" || age === activeAge);
+
+                        if (ageMatch) {
+                            card.style.display = "block";
+                        } else {
+                            card.style.display = "none";
+                        }
+                    });
+                }
+
+                document.querySelectorAll("#age-group .filter-btn").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        activeAge = this.getAttribute("data-age");
+
+                        document.querySelectorAll("#age-group .filter-btn").forEach(b => b.classList.remove("active"));
+                        this.classList.add("active");
+
+                        applyAgeFilter();
+                    });
+                });
+
+                // Load hone par sab show
+                applyAgeFilter();
+            });
+            // View Details button click → force download + redirect
+            document.querySelectorAll(".view-details").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    let file = this.getAttribute("data-file");
+
+                    // hidden anchor for download8
+                    let link = document.createElement("a");
+                    link.href = file;
+                    link.download = "Hot-Wheels.docx"; // fixed name for download
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    // thoda delay de kar redirect (1 sec)
+                    setTimeout(() => {
+                        window.location.href = file;
+                    }, 1000);
+                });
+            });
+// Contact form functionality
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("formMsg").textContent = "Thank you for contacting us. We will get back to you soon!";
+            this.reset();
+        });
+
+
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+            integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+            crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+            integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+            crossorigin="anonymous"></script>
+</body>
+
+</html>
